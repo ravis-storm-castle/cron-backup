@@ -1,0 +1,7 @@
+# cron-backup example config
+[backup]
+name = "webhook-payloads"
+source = "/srv/webhook-payloads"
+destination = "/var/backups/webhook-payloads"
+retain = 7
+lock_file = "/tmp/cron-backup.lock"
