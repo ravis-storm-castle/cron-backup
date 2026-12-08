@@ -68,5 +68,13 @@ else
   not_ok "retention keeps one"
 fi
 
+mkdir -p "$TMP/payloads.lock.d"
+printf '999999\n' > "$TMP/payloads.lock"
+if "$ROOT/bin/cron-backup" --config "$TMP/live.toml" >/dev/null; then
+  ok "stale lock cleared"
+else
+  not_ok "stale lock cleared"
+fi
+
 printf '\n%d passed, %d failed\n' "$PASS" "$FAIL"
 [ "$FAIL" -eq 0 ]
